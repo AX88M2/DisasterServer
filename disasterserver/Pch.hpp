@@ -25,6 +25,7 @@
 #include <string_view>
 #include <fstream>
 #include <filesystem>
+#include <expected>
 
 namespace DisasterServer {
     static std::string getCurrentTime(const std::string& format = "%d.%m.%Y %T") {

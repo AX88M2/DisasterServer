@@ -78,7 +78,7 @@ namespace DisasterServer
         MapProperties properties {};
 
     public:
-        Map(MapContext context, std::string name) :
+        Map(const MapContext context, std::string name) :
             server(context.server),
             name(std::move(name)) {}
 
