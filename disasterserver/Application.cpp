@@ -1,6 +1,5 @@
 #include "Application.hpp"
 
-#include "PacketTracer.hpp"
 #include "Server.hpp"
 #include "Core/Log.hpp"
 
@@ -15,9 +14,6 @@ namespace DisasterServer
     typedef void (*InitializeProtectionHandle)(void *);
 
     void Application::initialize() {
-#if NETWORK_TRACE
-        PacketTracer::getInstance().initialize();
-#endif
         const int lobbyCount = config.server().lobby_count;
         const auto basePort = config.server().port;
 
@@ -64,10 +60,6 @@ namespace DisasterServer
             std::lock_guard lock(server_mutex);
             servers.clear();
         }
-
-#if NETWORK_TRACE
-        PacketTracer::getInstance().save();
-#endif
 
         LOG_INFO("Application stopped completely.");
     }
