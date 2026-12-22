@@ -24,7 +24,7 @@ namespace DisasterServer::Commands
             return;
         }
 
-        CMD_GET_ARG(requested, int, 0, -1);
+        auto requested = args.getOr<int>(0, -1);
 
         if (requested < 1 || static_cast<size_t>(requested) > mapController.getMapCount()) {
             this->server.sendMessage(client, "{}map should be between 1 and {}", CLRCODE_RED, mapController.getMapCount());
@@ -33,7 +33,7 @@ namespace DisasterServer::Commands
 
         const int index = requested - 1;
 
-        auto map = mapController.getMap(index);
+        const auto map = mapController.getMap(index);
 
         if (!map.has_value()) {
             this->server.sendMessage(client, "{}map with id {} was not found!", CLRCODE_RED, requested);

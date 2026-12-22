@@ -11,17 +11,23 @@ Lobby::Lobby(Server &server, StateController &stateController, MapController &ma
 Lobby::~Lobby() = default;
 
 void Lobby::execute(Client &client, CommandArguments &args) {
-    CMD_GET_ARG(ind, int, 0, -1)
-
     auto config = this->server.getApp().getConfigManager().server();
+    const auto ind = args.get<int>(0);
+
+    const std::string error = std::format("{}lobby should be between 1 and {}", CLRCODE_RED, config.lobby_count);
+
+    if (!ind.has_value()) {
+        this->server.sendMessage(client, error);
+        return;
+    }
 
     if (ind < 1 || ind > config.port) {
-        this->server.sendMessage(client, "{}lobby should be between 1 and {}", CLRCODE_RED, config.lobby_count);
+        this->server.sendMessage(client, error);
         return;
     }
 
     Packet pack(PacketType::SERVER_LOBBY_CHANGELOBBY);
-    uint32_t port = config.port + (ind - 1);
+    uint32_t port = config.port + (*ind - 1);
     pack.write<uint32_t>(port);
 
     if (!pack.send(client, true)) {

@@ -16,9 +16,9 @@ namespace DisasterServer
     public:
         CommandController(Server& server, StateController &stateController, MapController &mapController);
 
-        bool process(Client& client, std::string &message);
+        bool process(Client& client, const std::string &message);
     private:
-        std::pair<std::string, CommandArguments> parseCommand(const std::string &str);
+        static std::pair<std::string, CommandArguments> parseCommand(const std::string &str);
 
         template <std::derived_from<Command> T>
         void registerCommand() {

@@ -72,7 +72,7 @@ if (WIN32)
   add_subdirectory(thirdparty/wil)
 endif ()
 
-find_package(Boost REQUIRED COMPONENTS bind algorithm lexical_cast)
+find_package(Boost REQUIRED COMPONENTS algorithm)
 find_package(SqliteOrm CONFIG REQUIRED)
 
 add_subdirectory(disasterserver)

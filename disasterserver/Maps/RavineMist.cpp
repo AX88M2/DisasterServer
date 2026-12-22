@@ -8,7 +8,7 @@
 
 using namespace DisasterServer::Maps;
 
-RavineMist::RavineMist(MapContext context) : Map(context, "Ravine Mist") {
+RavineMist::RavineMist(const MapContext context) : Map(context, "Ravine Mist") {
 }
 
 void RavineMist::init() {
@@ -40,8 +40,8 @@ void RavineMist::init() {
         Vector2(3010, 1766)
     };
 
-    for (int i = 0; i < 7; i++) {
-        const int id = random.nextInt(1, positionsShard.size() - 1);
+    for (size_t i = 0; i < 7; i++) {
+        const size_t id = random.nextInt(1, static_cast<int>(positionsShard.size() - 1));
         state->getEntityController().spawnEntity<Entities::Shard>(positionsShard[id], 0);
     }
 }

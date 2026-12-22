@@ -16,9 +16,20 @@ void Debuging::execute(Client &client, CommandArguments &args) {
         return;
     }
 
-    CMD_GET_ARG(param_one, std::string, 0, "null")
-    CMD_GET_ARG(param_two, std::string, 1, "null")
+    enum class TestEnum {
+        West,
+        Test,
+        Root,
+        World
+    };
 
-    this->server.sendMessage(client, "testing1: {}", param_one);
-    this->server.sendMessage(client, "testing2: {}", param_two);
+    auto one = args.getOr<std::string>(0, "");
+    auto two = args.getOr<bool>(1, false);
+    auto tree = args.getOr<float>(2, 0.0);
+    auto four = args.getOr<TestEnum>(3, TestEnum::West);
+
+    this->server.sendMessage(client, "1: {}", one);
+    this->server.sendMessage(client, "2: {}", two);
+    this->server.sendMessage(client, "3: {}", tree);
+    this->server.sendMessage(client, "4: {}", static_cast<int>(four));
 }

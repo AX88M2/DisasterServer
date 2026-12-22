@@ -32,9 +32,9 @@ CommandController::CommandController(Server &server, StateController &stateContr
     this->registerCommand<Commands::ExeChance>();
 }
 
-bool CommandController::process(Client &client, std::string &message) {
+bool CommandController::process(Client &client, const std::string &message) {
     try {
-        auto executedCommand = this->parseCommand(message);
+        auto executedCommand = parseCommand(message);
 
         const auto it = std::ranges::find_if(commands, [executedCommand](const auto& cmd) {
             return cmd->name == executedCommand.first;
