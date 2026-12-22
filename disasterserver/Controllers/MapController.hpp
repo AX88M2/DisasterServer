@@ -36,7 +36,7 @@ namespace DisasterServer
 
         void initialize();
 
-        std::optional<Map*> getMap(int id);
+        std::optional<Map*> getMap(int id) const;
         size_t getMapCount() const { return maps.size(); }
 
         std::vector<std::unique_ptr<Map>> &getMaps() {

@@ -53,11 +53,11 @@ void MapController::initialize() {
     this->registerMap<Maps::FartZone>();                // 21
 }
 
-std::optional<Map*> MapController::getMap(int id) {
+std::optional<Map*> MapController::getMap(const int id) const {
     try {
         const auto &map = this->maps.at(id);
         return map.get();
-    } catch (const std::out_of_range& ex) {
+    } catch ([[maybe_unused]] const std::out_of_range& ex) {
         return std::nullopt;
     }
 }
