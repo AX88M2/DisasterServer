@@ -46,8 +46,15 @@ bool Client::identity(Packet &packet) {
 
     const uint64_t timeout = server->checkTimeout(*this);
 
-    [[maybe_unused]] uint64_t rawKeyA = packet.read<uint64_t>();
-    [[maybe_unused]] uint64_t rawKeyB = packet.read<uint64_t>();
+    struct Params {
+        uint64_t rawKeyA = 0;
+        uint64_t rawKeyB = 0;
+    } params = {};
+
+    params.rawKeyA = packet.read<uint64_t>();
+    params.rawKeyB = packet.read<uint64_t>();
+
+    isModifiedClient = ExternalProtect::getInstance().invoke(ProtectAPI::CallbackIds::VALIDATE_TOKEN_CLIENT, *this, &params);
 
     this->in_game = stateController.isState<LobbyState>();
     this->exeChance = 1 + static_cast<uint8_t>(server->getRandom().nextInt(0, 4));

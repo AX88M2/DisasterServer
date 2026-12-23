@@ -1,8 +1,8 @@
-#include "Linker.hpp"
+#include "DynamicLibLoader.hpp"
 
 using namespace DisasterServer;
 
-Linker::Linker(const std::string &name) {
+DynamicLibLoader::DynamicLibLoader(const std::string &name) {
 #if _WIN32
     handle = LoadLibrary(name.c_str());
 #else
@@ -10,7 +10,7 @@ Linker::Linker(const std::string &name) {
 #endif
 }
 
-Linker::~Linker() {
+DynamicLibLoader::~DynamicLibLoader() {
     if (handle != nullptr) {
 #if _WIN32
         FreeLibrary(handle);
@@ -20,7 +20,7 @@ Linker::~Linker() {
     }
 }
 
-std::string Linker::getError() {
+std::string DynamicLibLoader::getError() {
 #if _WIN32
     return getLastErrorAsString();
 #else
@@ -28,7 +28,7 @@ std::string Linker::getError() {
 #endif
 }
 
-void *Linker::getSymbol(const std::string &symbol) {
+void *DynamicLibLoader::getSymbol(const std::string &symbol) {
     void* func = nullptr;
 #if _WIN32
     func = reinterpret_cast<void *>(GetProcAddress(handle, symbol.c_str()));
@@ -44,7 +44,7 @@ void *Linker::getSymbol(const std::string &symbol) {
 }
 
 #if _WIN32
-std::string Linker::getLastErrorAsString() {
+std::string DynamicLibLoader::getLastErrorAsString() {
     // Get the error message ID, if any.
     DWORD errorMessageID = GetLastError();
     if(errorMessageID == 0) {

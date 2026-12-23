@@ -23,7 +23,6 @@
 #include "Maps/NotPerfect.hpp"
 #include "Maps/TortureCave.hpp"
 #include "Util/Random.hpp"
-#include "PaletteValidator.hpp"
 
 using namespace DisasterServer;
 using namespace DisasterServer::Entities;

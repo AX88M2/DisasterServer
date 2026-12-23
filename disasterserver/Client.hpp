@@ -73,10 +73,10 @@ namespace DisasterServer
         }
     }
 
-    struct TicketAuth {
+    struct AuthTicket {
         uint32_t type = 0;
-        uint8_t	 one = 0;
-        uint8_t	 two = 0;
+        uint8_t	keyA = 0;
+        uint8_t	keyB = 0;
     };
 
     class Client {
@@ -102,7 +102,7 @@ namespace DisasterServer
         bool voted = false;
         bool disconnecting = false;
 
-        TicketAuth ticketAuth = {};
+        AuthTicket authTicket = {};
 
         /* Character */
         SurvivalCharacters survChar = SurvivalCharacters::NONE;
@@ -135,7 +135,7 @@ namespace DisasterServer
         std::string getUdid() { return udid; }
         uint8_t getLobbyIcon() const { return lobbyIcon; }
         int8_t getPet() const { return pet; }
-        TicketAuth &getTicketAuth() { return ticketAuth; }
+        AuthTicket &getTicketAuth() { return authTicket; }
         void setExeChance(const uint8_t chance) { exeChance = chance; }
         uint8_t getExeChance() const { return exeChance; }
 

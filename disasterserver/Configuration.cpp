@@ -46,11 +46,11 @@ void Configuration::save() {
 }
 
 void Configuration::loadFields() {
-    serverConfig.port        = toml::find_or<int>(root, "server", "port", 8606);
-    serverConfig.lobby_count = toml::find_or<int>(root, "server", "lobby-count", 1);
-    serverConfig.ping_limit  = toml::find_or<int>(root, "server", "ping-limit", 250);
-    serverConfig.motd        = toml::find_or<std::string>(root, "server", "motd", "Hello from DisasterServerCXX");
-    toml::find_or<std::string>(root, "server", "extended-protention", "");
+    serverConfig.port               = toml::find_or<int>(root, "server", "port", 8606);
+    serverConfig.lobby_count        = toml::find_or<int>(root, "server", "lobby-count", 1);
+    serverConfig.ping_limit         = toml::find_or<int>(root, "server", "ping-limit", 250);
+    serverConfig.motd               = toml::find_or<std::string>(root, "server", "motd", "Hello from DisasterServerCXX");
+    serverConfig.extendedLibrary    = toml::find_or<std::string>(root, "server", "extended-protention", "");
 
     afkConfig.enable  = toml::find_or<bool>(root, "afk", "enable", true);
     afkConfig.timeout = toml::find_or<int>(root, "afk", "timeout", 30);

@@ -14,6 +14,7 @@ namespace DisasterServer
             int lobby_count;
             int ping_limit;
             std::string motd;
+            std::string extendedLibrary;
         };
 
         struct AfkConfig {

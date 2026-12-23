@@ -11,9 +11,9 @@ namespace DisasterServer
         this->stop();
     }
 
-    typedef void (*InitializeProtectionHandle)(void *);
-
     void Application::initialize() {
+        ExternalProtect::getInstance().initialize();
+
         const int lobbyCount = config.server().lobby_count;
         const auto basePort = config.server().port;
 
@@ -24,7 +24,7 @@ namespace DisasterServer
             workers.emplace_back([this, basePort, i] {
                 const auto ptr = std::make_shared<Server>(basePort + i);
                 {
-                    std::lock_guard lock(server_mutex);
+                    std::lock_guard lock(mutex);
                     servers.push_back(ptr);
                 }
                 ptr->worker();
@@ -41,7 +41,7 @@ namespace DisasterServer
         LOG_INFO("Stopping application...");
 
         {
-            std::lock_guard lock(server_mutex);
+            std::lock_guard lock(mutex);
             for (auto& server : servers) {
                 if (server) {
                     server->quit();
@@ -57,7 +57,7 @@ namespace DisasterServer
         workers.clear();
 
         {
-            std::lock_guard lock(server_mutex);
+            std::lock_guard lock(mutex);
             servers.clear();
         }
 

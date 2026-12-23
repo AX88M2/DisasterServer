@@ -66,47 +66,15 @@ void Server::worker() {
 
                     Packet pack(PacketType::SERVER_PREIDENTITY);
 
-                    auto &ticketAuth = raw->getTicketAuth();
-                    ticketAuth.one = (uint8_t) Random::randInt() % 128;
-                    ticketAuth.two = (uint8_t) Random::randInt() % 255;
+                    ExternalProtect::getInstance().invoke(ProtectAPI::CallbackIds::CREATE_TOKEN_CLIENT, *raw, nullptr);
 
-                    uint32_t type = 0;
-
-                    switch (Random::randInt() % 3)
-                    {
-                        case 0:
-                            type = 1u << 9;
-                            break;
-
-                        case 1:
-                            type = 1u << 31;
-                            break;
-
-                        case 2:
-                            type = 1u << 26;
-                            break;
-
-                        default: break;
-                    }
-
-                    for (int bit = 0; bit < 32; ++bit)
-                    {
-                        if (bit == 9 || bit == 31 || bit == 26)
-                            continue;
-
-                        if (Random::randInt() % 3 <= 1)
-                            type &= ~(1u << bit);
-                        else
-                            type |= 1u << bit;
-                    }
-
-                    ticketAuth.type = type;
+                    auto &ticket = raw->getTicketAuth();
 
                     pack.write<uint16_t>(0);
                     pack.write<uint16_t>(1);
-                    pack.write<uint8_t>(ticketAuth.one);
+                    pack.write<uint8_t>(ticket.keyA);
                     pack.write<uint8_t>(static_cast<uint8_t>(Random::randInt()) % 2);
-                    pack.write<uint8_t>(ticketAuth.two);
+                    pack.write<uint8_t>(ticket.keyB);
 
                     const uint8_t key[6] = { 0x00, 0x00, 0xFF, 0x1F, 0x80, 0x14 };
 
@@ -114,9 +82,9 @@ void Server::worker() {
                         pack.write<uint8_t>(key[Random::randInt() % sizeof(key)]);
                     }
 
-                    pack.write<uint32_t>(ticketAuth.type);
-                    pack.send(*raw, true);
+                    pack.write<uint32_t>(ticket.type);
 
+                    pack.send(*raw, true);
                     break;
                 }
                 case ENET_EVENT_TYPE_DISCONNECT: {
